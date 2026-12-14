@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {COLORS_BY_COUNT} from '../src/games/ludo/ludoEngine.js';
+import {botSeat,botWait,isBotTurn,chooseBotMove} from '../src/games/ludo/Bots/BotLogic.js';
+import {localSeat,localWait,chooseLocalMove} from '../src/games/ludo/LocalFriends/LocalLogic.js';
+import {startPublicMatch} from '../src/games/ludo/PlayOnline/Matchmaking.js';
+import {startFriendMatch} from '../src/games/ludo/OnlineFriends/Matchmaking.js';
+test('bot and local seat setup preserved for 2, 3, 4 players',()=>{for(const n of [2,3,4]){const colors=COLORS_BY_COUNT[n];const bots=colors.map(c=>botSeat(c,colors,'Azar'));assert.equal(bots.filter(p=>p.computer).length,n-1);assert.equal(bots.find(p=>p.color==='blue').name,'Azar');const local=colors.map(c=>localSeat(c,colors,'Azar'));assert.equal(local[0].name,'Azar');assert.ok(local.every(p=>!p.computer));}});
+test('mode-specific scheduling preserves current 14s roll / 12s move timing',()=>{assert.equal(botWait('roll',15000,0),1000);assert.equal(botWait('select',15000,2300),700);assert.equal(localWait('roll',[]),15000);assert.equal(localWait('select',[{}]),500);assert.equal(isBotTurn({mode:'pass',turnColor:'green'}),false);assert.equal(isBotTurn({mode:'bots',turnColor:'green'}),true);const p={id:'one'};assert.equal(chooseBotMove({},[p]),p);assert.equal(chooseLocalMove({},[p]),p);});
+test('public and private commands stay independent',async()=>{const runBoardCmd=(action,body)=>({action,body});assert.deepEqual(await startPublicMatch({runBoardCmd,count:3,name:'Azar'}),{action:'create',body:{mode:'online',count:3,name:'Azar',botFallback:false}});assert.deepEqual(await startFriendMatch({runBoardCmd,count:2,name:'Azar',roomCode:' 12345 '}),{action:'join',body:{code:'12345',name:'Azar'}});assert.deepEqual(await startFriendMatch({runBoardCmd,count:2,name:'Azar',roomCode:''}),{action:'create',body:{mode:'friends',count:2,name:'Azar',botFallback:false}});});

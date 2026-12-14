@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#323232" />
+    <link rel="icon" href="/starplayers-favicon.ico?v=12" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/starplayers-favicon-32.png?v=12" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/images/gold/app-192.png" />
+    <!-- V17: DIN-style UI font; swap keeps text readable while the font downloads. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <title>StarPlayers-Games</title>
+    <style>
+      .sp-entry { position:fixed; inset:0; z-index:2; margin:0; display:grid; align-content:center; justify-items:center; gap:12px; background:#222; color:#f4d181; font:700 24px system-ui,sans-serif; }
+      .sp-entry progress { width:112px; height:5px; accent-color:#ffae29; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><main class="sp-entry" aria-busy="true"><strong>☆ StarPlayers</strong><progress aria-label="Loading StarPlayers"></progress></main></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

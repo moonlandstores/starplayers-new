@@ -1,0 +1,1 @@
+export function startFriendMatch({runBoardCmd,count,name,roomCode}) {const code=roomCode.trim().toUpperCase();return code?runBoardCmd('join',{code,name}):runBoardCmd('create',{mode:'friends',count,name,botFallback:false});}

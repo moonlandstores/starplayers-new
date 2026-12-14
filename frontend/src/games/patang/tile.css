@@ -1,0 +1,12 @@
+.pu-tile-name {
+  position: absolute;
+  inset: auto 0 0;
+  text-align: left;
+  padding: 24px 12px 10px;
+  color: white;
+  font:
+    bold clamp(14px, 2vw, 25px) Georgia,
+    serif;
+  background: linear-gradient(transparent, #26102be8);
+  pointer-events: none;
+}

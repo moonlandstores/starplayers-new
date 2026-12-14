@@ -1,0 +1,29 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {randomUUID}=require('node:crypto');const {mkdtemp,rm}=require('node:fs/promises');const {tmpdir}=require('node:os');const {join}=require('node:path');
+const {localStore}=require('../local-store');const {makeEngine,round,multiplier,DURATION,SPIN}=require('../roulette-practice');const {rouletteMode}=require('../roulette-mode');
+async function setup(t,hosted=false){const dir=await mkdtemp(join(tmpdir(),'rr-'));t.after(()=>rm(dir,{recursive:true,force:true}));const path=join(dir,'db.json'),store=await localStore(path);let now=100*DURATION+1000;for(const uid of ['a','b']){await store.set('players/'+uid,{password:'test',accessGrant:'practice',freeGameUnlocked:true});await store.set('matkaSimulation/'+uid,{coins:500});}await store.set('cashWallets/a',{cashPaise:999});const clock=()=>now,engine=makeEngine(store,{clock,hosted});return {store,path,engine,clock,advance:ms=>now=100*DURATION+ms};}
+const op=(action,extra={})=>({round:100,action,id:randomUUID(),...extra});
+test('deployment mode: hosted requires HTTPS, production, explicit flag and cash off',()=>{
+ const env={NODE_ENV:'production',LOCAL_PRACTICE:'false',CASH_WALLET_ENABLED:'false',HOSTED_PRACTICE_ROULETTE:'true'};
+ assert.equal(rouletteMode({secure:true,env}),'hosted');assert.equal(rouletteMode({env}),'disabled');
+ for(const [key,value] of [['CASH_WALLET_ENABLED','true'],['CASH_WALLET_ENABLED',undefined],['HOSTED_PRACTICE_ROULETTE','false'],['LOCAL_PRACTICE','true'],['NODE_ENV','development']])assert.equal(rouletteMode({secure:true,env:{...env,[key]:value}}),'disabled');
+ assert.equal(rouletteMode({secure:true,env,cashEnabled:true}),'disabled');
+ assert.equal(rouletteMode({localOrigin:true,env:{LOCAL_PRACTICE:'true',CASH_WALLET_ENABLED:'false'}}),'local');
+});
+test('local multi-chip selections: duplicate requests, clear, undo, erase, settlement, persistence',async t=>{
+ const {store,path,engine,clock,advance}=await setup(t);let s=await engine.snapshot('a');assert.equal(s.walletScope,'shared');assert.equal(s.balance,500);assert.equal(s.round.number,null);const result=round(await engine.seed(),100).number;
+ const first=op('add',{key:'n:'+result,amount:10});s=await engine.snapshot('a',first);assert.equal(s.balance,490);assert.equal((await engine.snapshot('a',first)).balance,490);await assert.rejects(engine.snapshot('a',{...first,amount:25}),{status:409});
+ await engine.snapshot('a',op('add',{key:'red',amount:25}));assert.equal((await engine.snapshot('a',op('erase',{key:'red'}))).balance,490);await engine.snapshot('a',op('add',{key:'black',amount:25}));assert.equal((await engine.snapshot('a',op('undo'))).balance,490);
+ const clear=op('clear');assert.equal((await engine.snapshot('a',clear)).balance,500);assert.equal((await engine.snapshot('a',clear)).balance,500);await engine.snapshot('a',op('add',{key:'n:'+result,amount:10}));
+ await assert.rejects(engine.snapshot('b',op('add',{key:'n:37',amount:10})),{status:400});await assert.rejects(engine.snapshot('b',op('add',{key:'n:0',amount:1000})),{status:400});advance(19000);assert.equal((await engine.snapshot('b')).round.flashes.length,3);await assert.rejects(engine.snapshot('b',op('add',{key:'red',amount:10})),{status:409});advance(SPIN+10);
+ s=await engine.snapshot('a');assert.equal(s.balance,850);assert.equal(s.entry.earned,360);assert.equal(s.round.number,result);assert.equal((await engine.snapshot('a')).balance,850);assert.equal((await engine.snapshot('b')).round.number,result);assert.equal((await store.get('cashWallets/a')).cashPaise,999);
+ const engine2=makeEngine(await localStore(path),{clock});assert.equal((await engine2.snapshot('a')).balance,850);assert.equal((await engine2.snapshot('a')).round.number,result);advance(DURATION+100);await store.set('settings/practice',{games:{roulette:false}});await assert.rejects(engine.snapshot('a',op('add',{round:101,key:'red',amount:10})),{status:503});assert.equal(multiplier('red',0),0);assert.equal(multiplier('n:0',0),36);
+});
+test('hosted isolated wallet: persistent free grant, concurrent requests, no shared or cash credit, access checks',async t=>{
+ const {store,path,engine,clock,advance}=await setup(t,true);const snapshots=await Promise.all(Array.from({length:5},()=>engine.snapshot('a')));assert.ok(snapshots.every(s=>s.walletScope==='isolated'&&s.balance===1000));assert.equal((await store.get('rouletteHostedPracticeWallets/a')).coins,1000);
+ const id=op('add',{key:'n:'+round(await engine.seed(),100).number,amount:500});await Promise.all([engine.snapshot('a',id),engine.snapshot('a',id)]);assert.equal((await engine.snapshot('a')).balance,500);await store.set('matkaSimulation/a',{coins:900000});assert.equal((await engine.snapshot('a')).balance,500);
+ await engine.snapshot('a',op('add',{key:'red',amount:500}));await assert.rejects(engine.snapshot('a',op('add',{key:'black',amount:10})),{status:409});const clear=op('clear');await Promise.all([engine.snapshot('a',clear),engine.snapshot('a',clear)]);assert.equal((await engine.snapshot('a')).balance,1000);assert.equal((await store.get('matkaSimulation/a')).coins,900000);assert.equal((await store.get('cashWallets/a')).cashPaise,999);
+ await engine.snapshot('a',op('add',{key:id.key,amount:10}));advance(SPIN+10);assert.equal((await engine.snapshot('a')).balance,1350);const restarted=makeEngine(await localStore(path),{clock,hosted:true});assert.equal((await restarted.snapshot('a')).balance,1350);assert.equal((await restarted.snapshot('b')).balance,1000);
+ await store.set('players/a',{password:'test',accessGrant:'practice',suspended:true});await assert.rejects(engine.snapshot('a'),{status:403});await store.set('players/a',{password:'test'});await assert.rejects(engine.snapshot('a'),{status:403});assert.equal(await store.get('roulettePracticePlayers/a'),undefined);
+});

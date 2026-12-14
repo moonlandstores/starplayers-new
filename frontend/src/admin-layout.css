@@ -1,0 +1,41 @@
+.sp-admin.admin-workspace{max-width:1440px;width:100%;margin:0 auto;padding:0;border:0;border-radius:0;min-height:100dvh;background:#101722;color:#e8edf5}
+.admin-workspace .aw-bar{padding:14px clamp(12px,3vw,36px);background:#192332;border-bottom:1px solid #384557;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.aw-brand{color:#f6d496;text-decoration:none;font-size:1.3rem;font-weight:800}.aw-brand small{display:block;font-size:.75rem;color:#b3bfce}
+.aw-controls{display:flex;gap:6px;align-items:center}.aw-controls a,.aw-controls button{font:inherit;font-size:.85rem;background:#243349;color:white;text-decoration:none;border:1px solid #46566a;border-radius:7px;padding:7px 10px}
+.aw-grid{display:grid;grid-template-columns:210px minmax(0,1fr)}.aw-nav{background:#151f2d;padding:18px 12px;min-height:80vh}
+.aw-nav section{margin:0 0 22px}.aw-nav h2{color:#a7b5c7;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;margin:0 10px 6px}
+.aw-nav a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:#e2e8f2;padding:9px 10px;border-radius:6px}.aw-nav a:hover{background:#25344a}.aw-nav a[aria-current=page]{background:#f0cd89;color:#261e14;font-weight:700}.aw-nav b{font-size:.75rem}
+.aw-content{min-width:0;padding:clamp(12px,2.5vw,32px)}.admin-workspace .aw-content>h1{margin:0 0 16px}.aw-menu{display:none}
+@media(max-width:760px){.aw-grid{display:block}.aw-nav{display:none;min-height:0}.aw-nav.expanded{display:block}.aw-controls .aw-menu{display:inline-block}.aw-controls{flex-wrap:wrap}.aw-controls button,.aw-controls a{min-height:36px}.aw-bar{position:sticky;top:0;z-index:3}.aw-content{padding:12px}.sp-admin.admin-workspace{overflow:visible}}
+
+/* Admin workspace only: avoid global gold link/button styles leaking into the sidebar. */
+.sp-admin.admin-workspace{background:#111924;box-shadow:0 12px 50px #0004;max-width:1440px;margin:0 auto}
+.admin-workspace .aw-bar{background:#182434;padding:13px clamp(14px,3vw,30px);gap:12px}
+.admin-workspace .aw-bar .aw-brand{padding:0;min-height:0;background:none;border:0;color:#f4cf80;font-size:1.28rem;letter-spacing:-.02em;line-height:1.2}
+.admin-workspace .aw-bar .aw-brand small{font-size:.72rem;letter-spacing:.05em;color:#b3c3d3;margin-top:4px;font-weight:500}
+.admin-workspace .aw-controls{gap:8px;justify-content:flex-end}
+.admin-workspace .aw-controls a,.admin-workspace .aw-controls button{background:#25364a;color:#eaf1fb;border:1px solid #40526a;min-height:36px;padding:8px 12px;border-radius:8px;font-size:.82rem;font-weight:650}
+.admin-workspace .aw-controls a:hover,.admin-workspace .aw-controls button:hover{background:#334960;border-color:#7188a3}
+.admin-workspace .aw-live{display:inline-flex;align-items:center;gap:6px;color:#9be7c3;font-size:.75rem;white-space:nowrap;margin-right:4px}
+.admin-workspace .aw-live i{width:7px;height:7px;border-radius:50%;background:#5edca4;box-shadow:0 0 0 3px #5edca420}
+.admin-workspace .aw-live-stale{color:#f3cb81}.admin-workspace .aw-live-stale i{background:#edbd66;box-shadow:none}
+.admin-workspace .aw-grid{grid-template-columns:230px minmax(0,1fr)}
+.admin-workspace .aw-nav{background:#162130;border-right:1px solid #2b394a;padding:20px 12px;min-height:calc(100dvh - 76px)}
+.admin-workspace .aw-nav section{display:grid;gap:4px;margin-bottom:23px}
+.admin-workspace .aw-nav h2{font-size:10px;letter-spacing:.12em;color:#8e9fb5;margin:0 10px 7px;font-weight:750}
+.admin-workspace .aw-nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;color:#c8d4e4;min-height:40px;padding:9px 11px;font-size:.88rem;line-height:1.35;font-weight:600;border:1px solid transparent;border-radius:8px;text-decoration:none}
+.admin-workspace .aw-nav a:hover{background:#24374a;color:#fff;border-color:#344c60}
+.admin-workspace .aw-nav a[aria-current=page]{background:#263e3a;color:#f9db90;border-color:#597960;box-shadow:inset 3px 0 #edc46e;font-weight:750}
+.aw-nav-label{min-width:0;overflow-wrap:anywhere}
+.admin-workspace .aw-count{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#a92d43;color:#fff;font-size:11px;font-weight:800;box-shadow:0 0 0 1px #f16c7633;font-variant-numeric:tabular-nums}
+.admin-workspace .aw-content{padding:clamp(15px,2.5vw,34px);background:#111924}
+.admin-workspace .aw-content>h1{font-size:clamp(24px,3vw,32px);font-weight:800;color:#f3d28d;letter-spacing:-.03em;margin:0 0 20px}
+.admin-workspace .aw-content>.sp-panel{background:#151f2d;border:1px solid #344255;box-shadow:none}
+.aw-overview-heading h2{margin:0 0 4px}.aw-overview-heading p{margin:0 0 15px}
+.aw-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:12px;margin:18px 0}
+.admin-workspace .aw-metrics .aw-metric{min-width:0;display:grid;align-content:start;gap:9px;background:#1c2a3a;border:1px solid #3a4b5e;border-radius:12px;padding:14px;color:#eaf0fa;text-decoration:none;min-height:118px;box-shadow:none}
+.admin-workspace .aw-metric:hover{border-color:#ba9b62;background:#223447}.admin-workspace .aw-metric:focus-visible,.admin-workspace .aw-nav a:focus-visible{outline:2px solid #e7c177;outline-offset:2px}
+.aw-metric-label{display:flex;justify-content:space-between;align-items:start;gap:4px;color:#c5d3e4;font-size:12px;font-weight:700}.aw-metric-label>span{color:#8195aa;font-size:15px;line-height:1}.aw-metric strong{color:#f0ce86;font-size:30px;line-height:1.1;letter-spacing:-.035em}.aw-metric small{color:#95a8bf;font-size:11px;font-weight:500}
+.admin-workspace .aw-metrics .aw-metric-attention{border-color:#88515a;background:linear-gradient(135deg,#312637,#1c2a3a)}.aw-metric-attention strong{color:#ffacb4}
+@media(max-width:760px){.admin-workspace .aw-grid{display:block}.admin-workspace .aw-nav{min-height:0;padding:12px;border-right:0;border-bottom:1px solid #344255}.admin-workspace .aw-controls{gap:5px;flex-wrap:wrap}.admin-workspace .aw-controls a,.admin-workspace .aw-controls button{padding:7px 9px}.admin-workspace .aw-live{order:10;flex-basis:100%;justify-content:flex-end}.admin-workspace .aw-content{padding:12px}.aw-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.admin-workspace .aw-metrics .aw-metric{padding:12px;min-height:100px}.aw-metric strong{font-size:25px}}
+@media(max-width:350px){.aw-metrics{grid-template-columns:1fr}}

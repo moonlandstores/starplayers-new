@@ -1,0 +1,291 @@
+/* V17: V13 category geometry, V15 notice ticker, static artwork and contained hover shine. */
+.gold-lobby .gold-announcement.sp-compact-notice {
+  display:flex; align-items:center; gap:7px; min-width:0;
+  min-height:34px; padding:2px 0; box-sizing:border-box;
+}
+.gold-lobby .sp-compact-notice > svg {flex:0 0 20px; width:20px; height:20px;}
+.gold-lobby .sp-compact-notice .sp-notice-window {
+  height:32px; overflow:hidden; flex:1 1 0; min-width:0; position:relative;
+}
+.gold-lobby .sp-compact-notice .sp-notice-track {
+  height:100%; display:flex; flex-direction:column; will-change:transform;
+  animation:sp-notice-up 8s ease-in-out infinite;
+}
+.gold-lobby .sp-compact-notice .sp-notice-line {
+  display:flex; align-items:center; flex:0 0 100%; min-width:0;
+  font-size:clamp(11px,2.9vw,14px); line-height:1.2; font-weight:700;
+  color:#e9e1d3; overflow:hidden; overflow-wrap:anywhere;
+}
+.gold-lobby .sp-compact-notice > button {
+  min-height:30px; flex:0 0 auto; padding:5px 9px; border-radius:6px;
+  font-size:11px; line-height:1.1;
+}
+@keyframes sp-notice-up {
+  0%,43% {transform:translateY(0);}
+  50%,93% {transform:translateY(-100%);}
+  100% {transform:translateY(-200%);}
+}
+.gold-lobby .sp-compact-notice:hover .sp-notice-track,
+.gold-lobby .sp-compact-notice:focus-within .sp-notice-track {animation-play-state:paused;}
+
+/* V17: DIN-inspired typography. Existing geometry, logo and motion stay unchanged. */
+.sp-lobby.gold-lobby {
+  font-family: "Barlow Semi Condensed", "DIN Alternate", Bahnschrift, "Arial Narrow", Arial, sans-serif;
+  font-weight: 500;
+}
+.sp-lobby.gold-lobby :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+.gold-lobby .gold-shortcuts.gold-category-grid .gold-shortcut strong,
+.gold-lobby .gold-category-tabs button,
+.gold-lobby .gold-section-title,
+.gold-lobby .gold-portrait > span {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: .12px;
+}
+.gold-lobby .gold-shortcut small {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+/* Keep the existing V13 layout. No lift, zoom or image transform on hover. */
+.gold-lobby .gold-shortcuts.gold-category-grid .gold-shortcut {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+.gold-lobby .gold-shortcuts.gold-category-grid .gold-shortcut:nth-child(n) img {
+  transform: none;
+  transition: none;
+  animation: none;
+}
+/* Only the light moves. The overlay is clipped to the card's rounded shape,
+   without clipping artwork that already extends beyond the card in V13. */
+.gold-lobby .gold-shortcuts.gold-category-grid .gold-shortcut::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: linear-gradient(125deg, transparent 34%, rgba(255,255,255,.32) 48%, rgba(255,244,198,.13) 58%, transparent 70%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  opacity: 0;
+  z-index: 1;
+}
+@keyframes sp-card-shine {
+  0% {background-position: 100% 0; opacity: 0;}
+  15% {opacity: .9;}
+  82% {opacity: .9;}
+  100% {background-position: 0 0; opacity: 0;}
+}
+@media (hover:hover) and (pointer:fine) {
+  .gold-lobby .gold-shortcuts.gold-category-grid .gold-shortcut:hover::after {
+    animation: sp-card-shine .7s ease-out both;
+  }
+}
+.gold-lobby .gold-shortcuts.gold-category-grid .gold-shortcut:focus-visible::after {
+  animation: sp-card-shine .7s ease-out both;
+}
+@media(prefers-reduced-motion:reduce) {
+  .gold-lobby .sp-compact-notice .sp-notice-track {animation:none; will-change:auto;}
+  .gold-lobby .sp-compact-notice .sp-notice-line:first-child {display:none;}
+  .gold-lobby .gold-shortcuts.gold-category-grid .gold-shortcut::after {animation:none!important; opacity:0;}
+}
+.gold-lobby .sp-notice-sr {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;}
+
+/* Match the reference hierarchy without resizing cards or changing animation. */
+.gold-lobby .gold-shortcuts.gold-category-grid .gold-shortcut strong,
+.gold-lobby .gold-section-title,
+.gold-lobby .gold-portrait > span { font-weight: 800; }
+.gold-lobby .sp-lobby-nav button,
+.gold-lobby .sp-compact-notice > button,
+.gold-lobby .gold-install { font-family: inherit; font-weight: 700; }
+.gold-lobby .gold-brand,
+.gold-lobby .gold-brand .sp-brand-word { font-family: Georgia, serif; }
+
+/* V20: legible names on dark rows and gold profile/podium cards. */
+.gold-lobby .gold-activity-list .gold-activity-row > span,
+.gold-lobby .gold-top-five .sp-ranking-row > span:not(.sp-rank-number):not(.sp-rank-avatar) {
+  color: #fff8eb !important;
+  font-weight: 700;
+  text-shadow: none;
+  opacity: 1;
+}
+.gold-lobby .gold-top-five .sp-live-podium .sp-live-rank > b,
+.gold-lobby .gold-profile .gold-profile-top h2 {
+  color: #39260d !important;
+  -webkit-text-fill-color: #39260d !important;
+  font-weight: 800;
+  text-shadow: none;
+  background: none;
+  opacity: 1;
+}
+
+
+/* V23: five independent square textures + ONE shared wide texture. */
+.gold-lobby .gold-shortcuts.gold-category-grid {
+  position: relative;
+  isolation: isolate;
+}
+/* The first three and last two cards each receive their own square asset. */
+.gold-lobby .gold-shortcuts.gold-category-grid > .gold-shortcut:nth-child(n) {
+  background: transparent url('/images/gold/category-bg-square.png') center / 100% 100% no-repeat !important;
+  box-shadow: none;
+  z-index: 1;
+}
+/* Draw the wide image once on the grid, never on an individual middle card. */
+.gold-lobby .gold-shortcuts.gold-category-grid::before {
+  content: "";
+  position: absolute;
+  grid-area: 2 / 1 / 3 / -1;
+  inset: 0;
+  border-radius: 12px;
+  background: transparent url('/images/gold/category-bg-wide.png') center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+.gold-lobby .gold-shortcuts.gold-category-grid > .gold-shortcut:nth-child(n+4):nth-child(-n+6) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0;
+}
+.gold-lobby .gold-shortcuts.gold-category-grid > .gold-shortcut:nth-child(4) {border-radius:12px 0 0 12px;}
+.gold-lobby .gold-shortcuts.gold-category-grid > .gold-shortcut:nth-child(6) {border-radius:0 12px 12px 0;}
+/* Desktop keeps the existing 8-column layout; the wide image spans columns 4–6. */
+@media (min-width: 760px) {
+  .gold-lobby .gold-shortcuts.gold-category-grid::before {grid-area: 1 / 4 / 2 / 7;}
+}
+
+
+/* V25: full 4:5 posters, no square crop, no black matte. */
+.gold-lobby .gold-portrait-grid > .gold-portrait.gold-portrait-premium {
+  display:block; position:relative; width:100%; min-width:0;
+  aspect-ratio:4 / 5 !important; height:auto !important; max-height:none !important;
+  padding:0 !important; border:0 !important; border-radius:0 !important;
+  background:transparent !important; box-shadow:none !important; overflow:hidden;
+}
+.gold-lobby .gold-portrait-grid > .gold-portrait.gold-portrait-premium::before,
+.gold-lobby .gold-portrait-grid > .gold-portrait.gold-portrait-premium::after {display:none !important;}
+.gold-lobby .gold-portrait-grid > .gold-portrait.gold-portrait-premium > img {
+  position:absolute; inset:0; width:100% !important; height:100% !important;
+  max-width:none !important; max-height:none !important; padding:0 !important;
+  margin:0 !important; display:block; object-fit:contain !important;
+  border-radius:0 !important; background:transparent !important;
+  filter:none !important; transform:none !important;
+}
+.gold-lobby .gold-portrait-grid > .gold-portrait.gold-portrait-premium > small {z-index:2;}
+@media(max-width:759px){
+  .gold-lobby .gold-portrait-grid:not(.gold-sports-grid){grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.3vw,16px);}
+}
+
+/* V26: readable fallback if the imported poster cannot be decoded. */
+.gold-lobby .gold-portrait-grid > .gold-portrait.gold-portrait-premium > .sp-poster-fallback {
+  position:absolute; inset:0; display:flex; justify-content:center; align-items:center; padding:8px;
+  background:linear-gradient(150deg,#5d4325,#24211c); color:#fff0bd; border-radius:10px;
+  text-align:center; font-weight:800; font-size:clamp(12px,2.3vw,20px);
+}
+
+
+/* V28: Hide the decorative scrollbar on lobby screens only.
+   Keep touch, wheel and keyboard scrolling enabled. */
+html:has(.sp-lobby.gold-lobby),
+body:has(.sp-lobby.gold-lobby),
+#root:has(.sp-lobby.gold-lobby),
+.sp-lobby.gold-lobby,
+.sp-lobby.gold-lobby .sp-lobby-content {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+}
+html:has(.sp-lobby.gold-lobby)::-webkit-scrollbar,
+body:has(.sp-lobby.gold-lobby)::-webkit-scrollbar,
+#root:has(.sp-lobby.gold-lobby)::-webkit-scrollbar,
+.sp-lobby.gold-lobby::-webkit-scrollbar,
+.sp-lobby.gold-lobby .sp-lobby-content::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* V29 compact wallet controls; mobile touch targets stay at least 44px. */
+.gold-lobby .sp-wallet-panel {padding:12px;}
+.gold-lobby .sp-wallet-panel .sp-wallet-card {padding:14px;gap:5px;margin-bottom:12px;}
+.gold-lobby .sp-wallet-panel .sp-wallet-card>strong {font-size:clamp(24px,5vw,29px);}
+.gold-lobby .sp-wallet-panel :is(h2,h3) {font-size:20px;line-height:1.25;margin:12px 0 8px;}
+.gold-lobby .sp-wallet-panel .sp-note {font-size:13px;line-height:1.35;margin:6px 0;}
+.gold-lobby .sp-wallet-panel form {display:flex;flex-direction:column;gap:8px;}
+.gold-lobby .sp-wallet-panel form label {font-size:14px;line-height:1.3;gap:4px;}
+.gold-lobby .sp-wallet-panel form :is(input,select) {min-height:44px;height:auto;padding:8px 10px;font-size:16px;box-sizing:border-box;margin:3px 0;}
+.gold-lobby .sp-wallet-panel :is(form button,.sp-actions button) {min-height:44px;height:auto;padding:8px 10px!important;font-size:15px;line-height:1.2;}
+.gold-lobby .sp-wallet-panel .sp-amounts {gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));}
+.gold-lobby .sp-wallet-panel .sp-scanner img {max-width:145px!important;max-height:145px!important;}
+.gold-lobby .sp-wallet-panel .sp-payment-summary {padding:8px;gap:8px;}
+
+/* Keep wallet tabs aligned, including narrow mobile displays. */
+.gold-lobby .sp-wallet-panel .sp-actions[aria-label="Wallet sections"] button {min-width:0; white-space:nowrap; overflow-wrap:normal; word-break:normal; padding:8px 4px!important; font-size:clamp(12px,3vw,15px);}
+.gold-lobby .sp-wallet-panel .sp-wallet-card small {color:#604019; font-size:12px;line-height:1.3;}
+.gold-lobby .sp-wallet-panel p {font-size:14px;line-height:1.4;}
+
+/* V30: shared type and control sizes; keep homepage art and layout unchanged. */
+.gold-lobby :is(.sp-panel,.gold-profile,.gold-ref-heading),.gold-auth .sp-auth-card {
+  font-family: "Barlow Semi Condensed", "DIN Alternate", Bahnschrift, Arial, sans-serif;
+  font-size:14px!important;line-height:1.45;letter-spacing:normal;
+}
+.gold-lobby :is(.sp-panel,.gold-profile,.gold-ref-heading) :is(h2,h3),.gold-auth .sp-auth-card h2 {
+  font-family:inherit!important;font-size:20px!important;line-height:1.25!important;
+  font-weight:800!important;letter-spacing:0!important;margin:10px 0 8px!important;
+  text-shadow:none!important;
+}
+.gold-lobby .sp-panel {width:100%;box-sizing:border-box;padding:14px!important;}
+.gold-lobby :is(.sp-panel,.gold-profile,.gold-ref-heading) p,.gold-auth .sp-auth-card p {
+  font-size:14px!important;line-height:1.45!important;font-weight:500!important;margin:6px 0!important;
+}
+.gold-lobby .sp-panel label,.gold-auth .sp-auth-card label{font-size:14px!important;line-height:1.35!important;font-weight:600!important;gap:5px;}
+.gold-lobby .sp-panel :is(input:not([type=checkbox]):not([type=radio]),textarea,select),.gold-auth .sp-auth-card input {
+  box-sizing:border-box!important;width:100%;min-width:0;min-height:44px!important;padding:10px 12px!important;
+  margin:4px 0 8px!important;border-radius:10px!important;font-family:inherit!important;font-size:16px!important;line-height:1.25!important;font-weight:500!important;
+}
+.gold-lobby :is(.sp-panel,.gold-profile) button,.gold-auth .sp-auth-card button {
+  box-sizing:border-box!important;min-height:44px!important;font-family:inherit!important;font-size:15px!important;line-height:1.2!important;font-weight:700!important;padding:10px 12px!important;border-radius:10px!important;
+}
+.gold-lobby .sp-panel form {gap:10px!important;}
+.gold-lobby .sp-panel .sp-actions {gap:8px!important;margin:12px 0!important;}
+.gold-lobby .sp-panel .sp-actions[aria-label="Wallet sections"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;}
+.gold-lobby .sp-panel .sp-actions[aria-label="Wallet sections"] button{padding:8px 3px!important;white-space:nowrap;min-width:0;font-size:clamp(12px,3.5vw,15px)!important;}
+.gold-lobby .sp-panel .sp-wallet-card {padding:14px!important;gap:5px!important;min-height:0!important;margin:0 0 12px!important;}
+.gold-lobby .sp-panel .sp-wallet-card>strong,.gold-lobby .gold-profile-wallet>strong {font-size:28px!important;line-height:1.2!important;}
+.gold-lobby .sp-panel .sp-wallet-card :is(small,.sp-wallet-card-head){color:#51330e!important;font-size:14px!important;line-height:1.35!important;}
+.gold-lobby .sp-panel .sp-metrics{gap:8px!important;margin:12px 0!important;}
+.gold-lobby .sp-panel .sp-metrics>div{min-width:0;padding:12px!important;border-radius:10px!important;}
+.gold-lobby .sp-panel .sp-metrics strong{font-size:24px!important;line-height:1.25;}
+.gold-lobby .sp-panel .sp-metrics small{font-size:13px!important;line-height:1.3;}
+.gold-lobby .gold-ref-heading{width:100%;box-sizing:border-box;max-width:760px;margin:0 auto;padding:16px 12px!important;}
+.gold-lobby .gold-ref-heading>svg{width:38px;height:38px;}
+.gold-lobby .gold-ref-heading h2{color:#f5d58b!important;-webkit-text-fill-color:#f5d58b!important;}
+.gold-lobby .gold-ref-heading>div{font-size:13px!important;gap:7px;}
+.gold-lobby .gold-profile{width:100%;box-sizing:border-box;gap:10px!important;}
+.gold-lobby .gold-profile-top{padding:18px 14px 32px!important;gap:10px!important;}
+.gold-lobby .gold-profile-top :is(span,small){font-size:13px!important;line-height:1.35;}
+.gold-lobby .gold-profile-top h2{color:#39260d!important;-webkit-text-fill-color:#39260d!important;}
+.gold-lobby .gold-profile-wallet{padding:12px!important;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;}
+.gold-lobby .gold-profile-wallet small{grid-column:1;font-size:14px!important;}
+.gold-lobby .gold-profile-wallet strong{grid-column:1;overflow-wrap:anywhere;}
+.gold-lobby .gold-profile-wallet button{position:static!important;grid-column:2;grid-row:1 / 3;max-width:100%;white-space:normal;}
+.gold-lobby .gold-profile-actions button{padding:8px 2px!important;font-size:clamp(11px,3.2vw,14px)!important;}
+.gold-lobby .gold-profile-links button{min-height:48px!important;padding:10px 12px!important;}
+.gold-lobby .sp-panel .rw-hero{background:linear-gradient(135deg,#49351f,#2d2924)!important;border-color:#9e7c42!important;padding:16px 12px!important;}
+.gold-lobby .sp-panel .rw-hero span{font-size:26px!important;}
+.gold-lobby .sp-panel .rw-row b{color:#f5d58b!important;}
+.gold-auth.sp-auth-page{background:#222!important;align-items:flex-start!important;padding:16px 12px!important;}
+.gold-auth.sp-auth-page .sp-auth-card{max-width:420px!important;margin:12px auto!important;border-radius:14px!important;padding:18px 16px!important;box-shadow:none!important;border:1px solid #6f5733!important;background:#2c2b29!important;}
+.gold-auth.sp-auth-page .sp-auth-card::before{content:none!important;display:none!important;}
+.gold-auth.sp-auth-page .sp-auth-card h2{color:#f5d48c!important;-webkit-text-fill-color:#f5d48c!important;}
+.gold-auth.sp-auth-page .sp-auth-card .sp-auth-back{background:transparent!important;color:#f5d48c!important;padding:6px 0!important;}
+.gold-auth.sp-auth-page .sp-auth-card .auth-password-row{display:flex;gap:8px;align-items:stretch;}
+.gold-auth.sp-auth-page .sp-auth-card .auth-password-row input{flex:1 1 0;min-width:0;margin:0!important;}
+.gold-auth.sp-auth-page .sp-auth-card .auth-password-row button{flex:0 0 44px;width:44px;padding:8px!important;}
+.gold-auth.sp-auth-page .sp-auth-card form{gap:10px!important;}
+.gold-auth.sp-auth-page .sp-auth-card form>button{border-radius:999px!important;}
+.gold-auth.sp-auth-page .sp-auth-card form+p+div button{background:transparent!important;border:1px solid #c79d50!important;color:#f5d48c!important;}
+.gold-auth.sp-auth-page .sp-auth-card [role=status]:empty{display:none!important;}

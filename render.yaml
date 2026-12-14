@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: starplayers-practice
+    runtime: node
+    buildCommand: npm ci --prefix frontend --include=dev && npm run build --prefix frontend && npm ci --prefix backend --omit=dev
+    startCommand: npm start --prefix backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: LOCAL_PRACTICE
+        value: "false"
+      - key: CASH_WALLET_ENABLED
+        value: "false"
+      - key: HOSTED_PRACTICE_ROULETTE
+        value: "true"
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: SUPERADMIN_PASSWORD
+        sync: false

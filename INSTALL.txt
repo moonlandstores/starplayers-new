@@ -1,0 +1,14 @@
+StarPlayers – Admin update
+
+ZIP ke frontend aur backend files project root ke same paths par copy karein. Apne additional Firestore indexes preserve karke included firestore.indexes.json ki entries merge karein. Apne project par firebase deploy --only firestore:indexes chalayein, phir frontend/backend ko ek saath deploy karein. Existing Render env aur Firebase project use karein.
+
+Admin > UTR requests: Pending, Approved, Rejected, History, All. Search UTR, player name/ID, merchant or UPI. Cash mode uses cash deposits. Practice mode uses synthetic requests. New rows preserve the configured merchant / UPI at submission; for old rows with missing details the UI says Not recorded. Bank confirmation is manual.
+
+Admin > Customers: search ID, name, mobile, email; sort oldest/newest; active means authenticated activity in last five minutes. Show 50 more for additional customers. Open Game profit / loss to read historical records on demand. Cash rows exclude open bets from settled net. Practice wallet movements include client-reported changes; Patang practice history covers the available retained bets. Super Admin can edit personal details or archive a customer. Archive blocks login and preserves settlement history.
+
+Games > Select game: Super Admin adjusts commission; Admin can inspect it. Ludo/Snake use per-table rates for 2, 3, 4 players. Patang/Aviator default to zero percent; the selected 0–30% applies to profit over the stake on new entries. E.g. stake 100 at 2x, fee 15% gives 185. Matka payouts unchanged.
+
+Super Admin > Game settings > Factory reset: This acts on the configured application database and clears customers, wallets, payment records and game data including nested Firestore collections. Only the environment-owner session can execute this. Enter sudo delet and the owner password. A Firestore maintenance marker fences old processes. Restart all backend instances after successful reset. If deletion fails mid-run the service remains write-locked; the owner can retry after the two-minute lease expires. This update itself does not execute a reset.
+
+Tests: cd backend && node --test test/admin-desk.test.js
+Build: npm run build --prefix frontend

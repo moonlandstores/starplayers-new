@@ -1,0 +1,6 @@
+/* V32: Matka only. No global body or button overrides. */
+body:has(.mp-page) {background: #222 !important;}
+.mp-page, .mp-page * {box-sizing: border-box;}
+.mp-page button {font-family: inherit; cursor: pointer;}
+.mp-page input[type=number] {appearance: textfield;}
+.mp-page input::-webkit-inner-spin-button, .mp-page input::-webkit-outer-spin-button {-webkit-appearance:none; margin:0;}

@@ -1,0 +1,120 @@
+.pu-panel-result:empty { display: none; }
+
+@media (max-width: 760px) {
+  .pu .pu-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 2.35rem 6rem 2.25rem;
+    align-content: start;
+    gap: .35rem;
+    padding: .65rem .7rem;
+    border-width: 2px;
+    min-width: 0;
+  }
+  .pu .pu-panel > header {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    gap: .3rem;
+  }
+  .pu .pu-panel header .pu-switch { display: flex; flex: none; }
+  .pu .pu-panel .pu-panel-grid {
+    grid-area: 2 / 1;
+    margin: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: stretch;
+  }
+  .pu .pu-panel .pu-panel-grid .pu-action {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  .pu .pu-panel .pu-staked {
+    min-height: 38px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    background: var(--well);
+  }
+  .pu .pu-panel .pu-staked small { display: inline; }
+  .pu .pu-panel .pu-panel-result {
+    grid-area: 3 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+    min-width: 0;
+  }
+  .pu .pu-panel .pu-panel-result > button,
+  .pu .pu-panel .pu-panel-result > small { margin: 0 !important; }
+  .pu .pu-panel[data-mode="Auto"] .pu-amount-controls { visibility: hidden; }
+  .pu .pu-panel .pu-auto {
+    grid-area: 2 / 1;
+    z-index: 1;
+    align-self: center;
+    width: calc((100% - 9px) / 2.08);
+    margin: 0;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: .15rem .25rem;
+    font-size: .75rem;
+  }
+  .pu .pu-auto label { grid-column: 1 / -1; }
+  .pu .pu-auto input[type="number"] { padding: 2px 5px; font-size: 16px; }
+}
+
+/* Keep the flight and both action buttons above the fixed mobile tabs. */
+@media (max-width: 760px) {
+  .pu {
+    --game-header: 48px;
+    --game-tabs: calc(44px + env(safe-area-inset-bottom, 0px));
+  }
+  .pu .pu-header { height: var(--game-header); padding-inline: 10px; }
+  .pu .pu-layout { padding: 4px 8px calc(var(--game-tabs) + 8px); }
+  .pu .pu-main {
+    height: calc(100vh - var(--game-header) - var(--game-tabs) - 8px);
+    height: calc(100dvh - var(--game-header) - var(--game-tabs) - 8px);
+    grid-template-rows: auto minmax(86px, 1fr) auto auto;
+    gap: 4px;
+    align-content: stretch;
+  }
+  .pu .pu-stage {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+  }
+  .pu .pu-history { min-height: 24px; }
+  .pu .pu-panels { gap: 4px; }
+  .pu .pu-panel {
+    grid-template-rows: 26px 72px 26px;
+    align-content: stretch;
+    gap: 2px;
+    padding: 4px 8px;
+  }
+  .pu .pu-panel .pu-switch { padding: 1px; }
+  .pu .pu-panel .pu-switch button { padding: 3px 10px; }
+  .pu .pu-panel .pu-panel-result > button { padding: 3px 10px; line-height: 20px; }
+  .pu .pu-panel .pu-auto { gap: 0 4px; }
+  .pu .pu-panel .pu-auto label { line-height: 16px; }
+  .pu .pu-panel .pu-auto input[type="number"] { height: 26px; }
+  .pu .pu-board > .pu-switch {
+    height: var(--game-tabs);
+    padding: 4px 10px calc(4px + env(safe-area-inset-bottom, 0px));
+  }
+  .pu .pu-toast {
+    bottom: calc(var(--game-tabs) + 2px);
+    padding: 2px 9px;
+    font-size: 12px;
+    pointer-events: none;
+  }
+  .pu .pu-center { padding: 5px; }
+  .pu .pu-center strong { font-size: clamp(32px, 9dvh, 68px); }
+  .pu .pu-foot button { padding-block: 2px; }
+}
+@media (max-width: 760px) and (max-height: 560px) {
+  .pu .pu-center small, .pu .pu-meter { display: none; }
+}
+@media (min-width: 520px) and (max-width: 760px) and (max-height: 540px) {
+  .pu .pu-panels { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
